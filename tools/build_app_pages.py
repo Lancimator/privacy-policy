@@ -109,6 +109,27 @@ APP_FAQ = {
                  "<em>Unrestricted</em> in the system settings."),
                 ("Where are my tasks stored?", "On your device only. Use Settings → <em>Export a backup</em> to save a "
                  "backup file you can keep in Files or Drive and restore on another phone.")],
+    "burrowfm": [("Which servers does Burrowfm work with?", "Jellyfin, and servers that speak the Subsonic or "
+                  "OpenSubsonic API: Navidrome, Gonic, Airsonic-Advanced, Ampache and others. Burrowfm includes no "
+                  "music; you need a server you run or have an account on."),
+                 ("How do I add my server?", "Tap <em>Add my server</em> (or Settings → Servers → +), pick the server "
+                  "type, and enter the address you use in a browser, for example <code>https://music.example.com</code> "
+                  "or <code>192.168.1.20:4533</code> on your home network, with your username and password. If your "
+                  "server sits behind a reverse proxy under a path, include it: <code>https://example.com/music</code>."),
+                 ("It says it can't reach my server.", "Open the same address in the phone's browser. If that fails "
+                  "too, the phone can't reach the server: check that you're on the same network, or that the server "
+                  "is reachable from outside (a VPN such as WireGuard or Tailscale, or a reverse proxy with HTTPS). "
+                  "On iPhone, allow Burrowfm under Settings → Privacy &amp; Security → Local Network."),
+                 ("It says the username or password is wrong.", "Check them by signing in to the server's web page. "
+                  "Some Subsonic-compatible servers that sign in through LDAP need the server's own "
+                  "<em>legacy authentication</em> option turned on; Burrowfm falls back to it automatically when the "
+                  "server asks for it."),
+                 ("Why don't downloads continue in the background?", "In this version downloads run while Burrowfm is "
+                  "open or playing music, and pick up where they left off the next time. Background downloads are "
+                  "planned for an update."),
+                 ("Where does my data go?", "Only to the servers you add: sign-in, library requests, favorites, "
+                  "playlists and, if you leave <em>Report plays to the server</em> on, what you played. Nothing goes "
+                  "to us.")],
 }
 
 

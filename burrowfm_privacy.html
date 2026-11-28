@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Burrowfm Privacy Policy</title>
+  <style>
+    body { max-width: 720px; margin: 2rem auto; padding: 0 1rem 4rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6; color: #222; background: #fff; }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { margin-bottom: 0.25rem; }
+    h2 { margin-top: 2.25rem; border-bottom: 1px solid #eee; padding-bottom: 0.3rem; }
+    h3 { margin-top: 1.5rem; }
+    hr { border: 0; border-top: 1px solid #eee; margin: 2rem 0; }
+    a { color: #2c5fb3; }
+    table { border-collapse: collapse; margin: 1rem 0; width: 100%; }
+    td, th { border: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+    th { background: #f7f7f7; }
+    code { background: #f3f3f3; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.95em; }
+    em { color: #555; }
+    ul { padding-left: 1.4rem; }
+    li { margin: 0.25rem 0; }
+    nav { font-size: 0.9rem; margin-bottom: 1.5rem; color: #666; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e6e6e6; background: #141414; }
+      a { color: #8ab4f8; }
+      th { background: #222; } td, th { border-color: #333; }
+      code { background: #222; } h2, hr { border-color: #2a2a2a; } em { color: #aaa; }
+    }
+  </style>
+</head>
+<body>
+<nav><a href="burrowfm_privacy.html">Privacy</a> · <a href="burrowfm_terms.html">Terms</a> · <a href="burrowfm_support.html">Support</a></nav>
+<h1>Burrowfm Privacy Policy</h1>
+<p><em>Last updated: November 28, 2026</em></p>
+<p>Burrowfm is a music app made by Lancimator ("we"). It plays music from music servers that you run or have an account on. This policy explains what happens to your information when you use Burrowfm on iPhone, iPad or Android.</p>
+<h2>The short version</h2>
+<p>We collect no data. There is no Burrowfm account, no analytics, no advertising and no tracking. Burrowfm talks only to the music servers you add, and to Apple or Google for purchases. Nothing you do in the app is sent to us.</p>
+<h2>What goes to your music server</h2>
+<p>When you add a server, Burrowfm connects to the address you enter, and only to that address. It sends:
+- <strong>Your username and password</strong>, to sign in. With Subsonic-compatible servers the password is not sent as is: each request carries a one-time salted hash of it (or, only for older servers that require it, an encoded form of the password). With Jellyfin the password is sent once to sign in, and the server returns a token that Burrowfm uses afterwards.
+- <strong>Requests for your library</strong>: artists, albums, songs, playlists, cover art, search words you type, and the music you play or download.
+- <strong>Changes you make</strong>: favorites, and playlists you create, rename, edit or delete.
+- <strong>Plays</strong>, if "Report plays to the server" is on (Settings → Playback). Burrowfm tells your server which song is playing and which songs you finished, so the server's play counts and "recently played" lists stay correct. Plays made offline are kept on your device and sent when the server can be reached again. You can turn this off at any time.
+- <strong>A device name and an app identifier</strong> (Jellyfin only), which Jellyfin shows in its list of signed-in devices.</p>
+<p>Your server is run by you or by whoever gave you an account on it. What it does with this information is governed by that server's operator, not by us. Burrowfm never sends any of it to us or to anyone else.</p>
+<p>If you enter an address that starts with <code>http://</code>, the connection is not encrypted and anyone on the same network could read it. Burrowfm warns you about this; use <code>https://</code> when you connect over the internet.</p>
+<h2>What stays on your device</h2>
+<ul>
+<li><strong>Sign-in details:</strong> your Subsonic password, or your Jellyfin token, kept in the device's secure storage (the iOS Keychain or Android Keystore-encrypted storage). Burrowfm does not store your Jellyfin password.</li>
+<li><strong>A copy of your library index:</strong> artist, album, song and playlist names and details, so the app opens fast and works offline.</li>
+<li><strong>Downloads and cover images</strong> you chose to keep offline, or that Burrowfm keeps automatically (the "recently added" setting), within the storage limit you set.</li>
+<li><strong>Your queue, settings and plays waiting to be reported.</strong></li>
+</ul>
+<p>You can remove a server in Settings → Servers. That deletes its library index, downloads and sign-in details from this device. Nothing changes on the server.</p>
+<h2>Device backups and transfers</h2>
+<p>Your device's own backup and transfer features may include some of Burrowfm's data, which you control together with your operating-system provider:
+- <strong>iOS / iPadOS:</strong> iCloud and computer backups can include the library index, settings and downloads. Keychain items follow Apple's own backup rules.
+- <strong>Android:</strong> backup to your Google account and phone-to-phone transfer can include the library index and settings. Downloads, cached covers and sign-in details are excluded.</p>
+<p>You can turn device backups off in your system settings.</p>
+<h2>Purchases</h2>
+<p>The free trial, the Burrowfm unlock and tips are handled by the App Store or Google Play. Apple or Google process any payment under their own privacy policies; we receive no payment details. Burrowfm checks on your device whether you own the unlock and when your trial started.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>Network / local network:</strong> used only to connect to the servers you add. On iOS the system asks for local-network access the first time you connect to a server on your home network.</li>
+<li><strong>Notifications (Android):</strong> used only for the playback notification with its controls.</li>
+<li><strong>Motion sensors:</strong> used only while a sleep timer is about to end, to notice a shake that extends it. Motion data never leaves your device.</li>
+</ul>
+<h2>Links</h2>
+<p>Burrowfm can open web pages you tap, such as this policy, the terms of use, the support page and the store's purchase settings. Those sites have their own privacy policies.</p>
+<h2>Children</h2>
+<p>Burrowfm does not knowingly collect information from anyone, including children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we will update the date above and publish the new version at this address.</p>
+<h2>Contact</h2>
+<p>Lancimator · <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
+</body>
+</html>
