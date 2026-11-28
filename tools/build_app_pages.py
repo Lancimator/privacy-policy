@@ -103,6 +103,12 @@ APP_FAQ = {
                  "imported book on your device, so it keeps playing after you move or delete the original.")],
     "laterlark": [("Where does search data come from?", "Optional online search uses Wikidata. Only your search "
                    "words are sent; your lists stay on your device.")],
+    "ebbtask": [("My reminders arrive late or not at all.", "Allow notifications for Ebbtask, and on Android 12 or "
+                 "later allow <em>Alarms &amp; reminders</em> (Ebbtask → Settings → Reminders → <em>On-time reminders</em> links to it). Some "
+                 "phones also stop apps in the background to save battery: set Ebbtask's battery use to "
+                 "<em>Unrestricted</em> in the system settings."),
+                ("Where are my tasks stored?", "On your device only. Use Settings → <em>Export a backup</em> to save a "
+                 "backup file you can keep in Files or Drive and restore on another phone.")],
 }
 
 
