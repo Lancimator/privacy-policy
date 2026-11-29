@@ -61,6 +61,9 @@ def render(md_text: str, slug: str) -> str:
     # Cross-links between the two documents point at the hosted pages.
     md_text = md_text.replace("(PRIVACY.md)", f"({slug}_privacy.html)")
     md_text = md_text.replace("(TERMS.md)", f"({slug}_terms.html)")
+    # Python-Markdown needs a blank line before a list; the sources often omit it,
+    # which made bullets render as "- " text inside a paragraph.
+    md_text = re.sub(r"(?m)^(?![ \t]*(?:[-*+] |\d+\. |\||#|>))([^\n]+)\n(?=[-*+] |\d+\. )", r"\1\n\n", md_text)
     out = markdown.markdown(md_text, extensions=["tables", "sane_lists"])
     return re.sub(r"(?<![\w.:/\"])" + re.escape(CONTACT), f'<a href="mailto:{CONTACT}">{CONTACT}</a>', out)
 
@@ -82,11 +85,34 @@ We read every message and usually answer within two working days.</p>
 
 COMMON_FAQ = [
     ("How do I restore my purchase on a new phone?",
-     "Install the app with the same Apple ID or Google account, open the paywall (Settings → Pro) and tap "
+     "Install the app with the same Apple ID or Google account, open Settings in the app and tap "
      "<em>Restore purchases</em>."),
+]
+
+SUBSCRIPTION_FAQ = [
     ("How do I cancel a subscription?",
      "On iPhone: Settings → your name → Subscriptions. On Android: Google Play → Profile → Payments &amp; "
      "subscriptions → Subscriptions. Cancel at least 24 hours before the renewal date."),
+]
+
+ONE_TIME_FAQ = [
+    ("Is this a subscription?",
+     "No. Pro is a one-time purchase: you pay once and keep it, with no renewals."),
+]
+
+SUBSCRIPTION_APPS = {"huejot", "laterlark", "readwren"}
+ANDROID_ONLY_APPS = {"ebbtask"}
+
+ANDROID_ONLY_FAQ = [
+    ("How do I restore my purchase on a new phone?",
+     "Install the app with the same Google account, open Settings in the app and tap <em>Restore purchase</em>."),
+    ("Is this a subscription?",
+     "No. Pro is a one-time purchase: you pay once and keep it, with no renewals."),
+    ("How do I get a refund?",
+     "Purchases are handled by Google Play; see Google Play's refund page in your order history."),
+]
+
+COMMON_FAQ_END = [
     ("How do I get a refund?",
      "Purchases are handled by the store. On iPhone use <a href=\"https://reportaproblem.apple.com\">"
      "reportaproblem.apple.com</a>; on Android see Google Play's refund page in your order history."),
@@ -143,7 +169,11 @@ def main() -> None:
             sys.exit(f"{doc}.md still has placeholders")
         title = src.splitlines()[0].lstrip("# ").strip()
         (here / f"{slug}_{label}.html").write_text(page(title, render(src, slug), slug), encoding="utf-8")
-    faq = APP_FAQ.get(slug, []) + COMMON_FAQ
+    if slug in ANDROID_ONLY_APPS:
+        faq = APP_FAQ.get(slug, []) + ANDROID_ONLY_FAQ + COMMON_FAQ_END[-1:]
+    else:
+        plan_faq = SUBSCRIPTION_FAQ if slug in SUBSCRIPTION_APPS else ONE_TIME_FAQ
+        faq = APP_FAQ.get(slug, []) + COMMON_FAQ + plan_faq + COMMON_FAQ_END
     (here / f"{slug}_support.html").write_text(support_page(name, slug, faq), encoding="utf-8")
     print(f"wrote {slug}_privacy.html, {slug}_terms.html, {slug}_support.html -> {BASE}")
 

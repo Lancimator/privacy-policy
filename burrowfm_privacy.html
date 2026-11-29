@@ -38,12 +38,14 @@
 <h2>The short version</h2>
 <p>We collect no data. There is no Burrowfm account, no analytics, no advertising and no tracking. Burrowfm talks only to the music servers you add, and to Apple or Google for purchases. Nothing you do in the app is sent to us.</p>
 <h2>What goes to your music server</h2>
-<p>When you add a server, Burrowfm connects to the address you enter, and only to that address. It sends:
-- <strong>Your username and password</strong>, to sign in. With Subsonic-compatible servers the password is not sent as is: each request carries a one-time salted hash of it (or, only for older servers that require it, an encoded form of the password). With Jellyfin the password is sent once to sign in, and the server returns a token that Burrowfm uses afterwards.
-- <strong>Requests for your library</strong>: artists, albums, songs, playlists, cover art, search words you type, and the music you play or download.
-- <strong>Changes you make</strong>: favorites, and playlists you create, rename, edit or delete.
-- <strong>Plays</strong>, if "Report plays to the server" is on (Settings → Playback). Burrowfm tells your server which song is playing and which songs you finished, so the server's play counts and "recently played" lists stay correct. Plays made offline are kept on your device and sent when the server can be reached again. You can turn this off at any time.
-- <strong>A device name and an app identifier</strong> (Jellyfin only), which Jellyfin shows in its list of signed-in devices.</p>
+<p>When you add a server, Burrowfm connects to the address you enter, and only to that address. It sends:</p>
+<ul>
+<li><strong>Your username and password</strong>, to sign in. With Subsonic-compatible servers the password is not sent as is: each request carries a one-time salted hash of it (or, only for older servers that require it, an encoded form of the password). With Jellyfin the password is sent once to sign in, and the server returns a token that Burrowfm uses afterwards.</li>
+<li><strong>Requests for your library</strong>: artists, albums, songs, playlists, cover art, search words you type, and the music you play or download.</li>
+<li><strong>Changes you make</strong>: favorites, and playlists you create, rename, edit or delete.</li>
+<li><strong>Plays</strong>, if "Report plays to the server" is on (Settings → Playback). Burrowfm tells your server which song is playing and which songs you finished, so the server's play counts and "recently played" lists stay correct. Plays made offline are kept on your device and sent when the server can be reached again. You can turn this off at any time.</li>
+<li><strong>A device name and an app identifier</strong> (Jellyfin only), which Jellyfin shows in its list of signed-in devices.</li>
+</ul>
 <p>Your server is run by you or by whoever gave you an account on it. What it does with this information is governed by that server's operator, not by us. Burrowfm never sends any of it to us or to anyone else.</p>
 <p>If you enter an address that starts with <code>http://</code>, the connection is not encrypted and anyone on the same network could read it. Burrowfm warns you about this; use <code>https://</code> when you connect over the internet.</p>
 <h2>What stays on your device</h2>
@@ -55,9 +57,11 @@
 </ul>
 <p>You can remove a server in Settings → Servers. That deletes its library index, downloads and sign-in details from this device. Nothing changes on the server.</p>
 <h2>Device backups and transfers</h2>
-<p>Your device's own backup and transfer features may include some of Burrowfm's data, which you control together with your operating-system provider:
-- <strong>iOS / iPadOS:</strong> iCloud and computer backups can include the library index, settings and downloads. Keychain items follow Apple's own backup rules.
-- <strong>Android:</strong> backup to your Google account and phone-to-phone transfer can include the library index and settings. Downloads, cached covers and sign-in details are excluded.</p>
+<p>Your device's own backup and transfer features may include some of Burrowfm's data, which you control together with your operating-system provider:</p>
+<ul>
+<li><strong>iOS / iPadOS:</strong> iCloud and computer backups can include the library index and settings. Downloads and cached covers are excluded. Keychain items follow Apple's own backup rules.</li>
+<li><strong>Android:</strong> backup to your Google account and phone-to-phone transfer can include the library index and settings. Downloads, cached covers and sign-in details are excluded.</li>
+</ul>
 <p>You can turn device backups off in your system settings.</p>
 <h2>Purchases</h2>
 <p>The free trial, the Burrowfm unlock and tips are handled by the App Store or Google Play. Apple or Google process any payment under their own privacy policies; we receive no payment details. Burrowfm checks on your device whether you own the unlock and when your trial started.</p>
