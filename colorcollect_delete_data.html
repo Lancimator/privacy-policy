@@ -41,13 +41,13 @@
 
 <h1>Delete your ColorCollect data</h1>
 
-<p class="updated">Last updated: 2026-12-10</p>
+<p class="updated">Last updated: 2026-12-28</p>
 
-<p>This page explains how to delete the data that the <strong>ColorCollect</strong> app (published by <strong>Lancimator</strong>, see the <a href="https://colorcollectapp.com/impressum/">Impressum</a>) holds about you, what is deleted, and what is kept.</p>
+<p>This page explains how to delete the data that the <strong>ColorCollect</strong> app (operated by Liviusz Lovasz, published in the stores under the name <strong>Lancimator</strong>; see the <a href="https://colorcollectapp.com/impressum/">Impressum</a>) holds about you, what is deleted, and what is kept.</p>
 
 <p>For what the app collects in the first place, see our <a href="https://colorcollectapp.com/privacy-policy/">Privacy Policy</a>.</p>
 
-<p>ColorCollect has no sign-up. The app uses a random <strong>anonymous account id</strong>, created the first time it connects to our backend (when it first sends usage statistics you agreed to, or when you first use Group mode or share a link). We never ask for your name, email or phone number, so that id is the only way to find your data.</p>
+<p>ColorCollect has no sign-up. The app uses a random <strong>anonymous account id</strong>, created the first time it connects to our backend (when it first sends usage statistics you agreed to, or when you first use Group mode or share a link). We never ask for your name, email or phone number, so that id is normally the only way to find your data.</p>
 
 <h2>Option 1: Delete everything from inside the app (recommended)</h2>
 
@@ -96,6 +96,7 @@
     <tr><td>Usage statistics (if you agreed)</td><td>Our backend</td><td>Immediately. Only monthly totals without any account id remain.</td></tr>
     <tr><td>Your premium purchase record (the check behind the Host Pass)</td><td>Our backend</td><td>Immediately. <em>Restore purchases</em> checks it again with the store; Apple and Google keep their own purchase history.</td></tr>
     <tr><td>Invite credits, rematch invites, blocks (yours, and others' blocks of you) and abuse-prevention counters</td><td>Our backend</td><td>Immediately</td></tr>
+    <tr><td>The one-way hash of your IP address and the display name recorded when you joined a room</td><td>Our backend</td><td>Immediately, unless a host removed you from that room (see below)</td></tr>
   </tbody>
 </table>
 
@@ -117,7 +118,7 @@
       <td>Until resolved, then 180 days.</td>
     </tr>
     <tr>
-      <td>A one-way hash of your IP address, if a host removed you from a room</td>
+      <td>A one-way hash of your IP address and the display name you used, if a host removed you from a room</td>
       <td>So a removed player can't rejoin that room under a new account. It is no longer linked to your account.</td>
       <td>Until that room is deleted.</td>
     </tr>
@@ -138,8 +139,8 @@
     </tr>
     <tr>
       <td>Crash reports (only if you agreed to send them)</td>
-      <td>Error reports at Sentry, to fix bugs. They carry an anonymous id, no photos and no names.</td>
-      <td>Up to 90 days, then deleted.</td>
+      <td>Error reports at Sentry, to fix bugs. They carry your random account id, no photos and no names.</td>
+      <td>30 days, then deleted.</td>
     </tr>
     <tr>
       <td>Email about your deletion request (Option 2 only)</td>
@@ -160,7 +161,7 @@
 
 <h2>Uninstalling the app</h2>
 
-<p>Uninstalling ColorCollect removes everything stored on your device (montages, photos, settings, photo locations). It does <strong>not</strong> delete anything on our backend, and a reinstalled app can't sign back in to your old anonymous account. To delete the server copy, use Option 1 <em>before</em> uninstalling, or Option 2 afterwards.</p>
+<p>Uninstalling ColorCollect removes everything stored on your device (montages, photos, settings, photo locations). A backup of your iPhone or iPad can still contain it; delete that backup in your Apple settings. It does <strong>not</strong> delete anything on our backend, and a reinstalled app can't sign back in to your old anonymous account. To delete the server copy, use Option 1 <em>before</em> uninstalling, or Option 2 afterwards.</p>
 
 <p>An anonymous account that hasn't been used for 90 days and holds nothing on our server (no purchase record, room membership or live share link) is deleted automatically, together with everything stored under it.</p>
 
